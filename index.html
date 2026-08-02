@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portal institucional da VerdeViva com informações sobre oficinas, ações ambientais e contato para participação comunitária.">
+  <title>Portal VerdeViva | Educação ambiental e ações comunitárias</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/biblioteca-mobile-simples.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+  <header class="cabecalho">
+    <div>
+      <a class="marca" href="#inicio" aria-label="Ir para o início do Portal VerdeViva">VerdeViva</a>
+
+      <button class="botao-menu" id="btnRevelator" type="button" aria-controls="menu-principal" aria-expanded="false">
+        o
+      </button>
+    </div>
+    
+
+    <nav class="navegacao" id="idListaMenu" aria-label="Navegação principal">
+      <ul id="menu-principal" class="menu-lista">
+        <li><a href="#sobre" class="LinksMenu">Sobre</a></li>
+        <li><a href="#servicos" class="LinksMenu">Serviços</a></li>
+        <li><a href="#destaques" class="LinksMenu">Destaques</a></li>
+        <li><a href="#contato" class="LinksMenu">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="inicio">
+    <section class="hero secao" aria-labelledby="titulo-principal">
+      <p class="selo">Projeto mobile-first</p>
+      <h1 id="titulo-principal">Portal VerdeViva</h1>
+      <p>Informações simples para quem quer participar de oficinas, ações ambientais e atividades comunitárias.</p>
+      <a class="botao botao-principal" href="#contato">Entrar em contato com a VerdeViva</a>
+    </section>
+
+    <section id="sobre" class="secao" aria-labelledby="titulo-sobre">
+      <h2 id="titulo-sobre">Sobre a VerdeViva</h2>
+      <p>A VerdeViva promove educação ambiental, encontros práticos e campanhas para aproximar a comunidade de hábitos mais sustentáveis.</p>
+    </section>
+
+    <section id="servicos" class="secao" aria-labelledby="titulo-servicos">
+      <h2 id="titulo-servicos">Serviços</h2>
+      <div class="grade-cards">
+        <article class="card card-interativo">
+          <h3>Oficinas ambientais</h3>
+          <p>Atividades rápidas sobre compostagem, horta urbana e separação correta de resíduos.</p>
+          <a href="#contato">Quero participar das oficinas</a>
+        </article>
+        <article class="card card-interativo">
+          <h3>Mutirões comunitários</h3>
+          <p>Ações em praças, escolas e bairros para cuidado coletivo dos espaços públicos.</p>
+          <a href="#contato">Ver como participar dos mutirões</a>
+        </article>
+        <article class="card card-interativo">
+          <h3>Orientação para escolas</h3>
+          <p>Apoio para projetos de educação ambiental com linguagem simples e atividades práticas.</p>
+          <a href="#contato">Solicitar orientação para escola</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="destaques" class="secao" aria-labelledby="titulo-destaques">
+      <h2 id="titulo-destaques">Destaques</h2>
+      <div class="grade-cards">
+        <article class="card card-interativo">
+          <h3>Guia rápido de compostagem</h3>
+          <p>Material introdutório para começar em casa, mesmo em espaços pequenos.</p>
+        </article>
+        <article class="card card-interativo">
+          <h3>Calendário de ações</h3>
+          <p>Próximos encontros e mutirões organizados pela comunidade.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="contato" class="secao contato" aria-labelledby="titulo-contato">
+      <h2 id="titulo-contato">Contato</h2>
+      <p>Preencha os campos para simular o envio de uma mensagem. Nesta aula o envio será validado no navegador.</p>
+
+      <form id="form-contato" class="formulario" novalidate>
+        <div class="campo-formulario" id="idCampoNome">
+          <label for="nome">Nome completo</label>
+          <input id="nome" name="nome" type="text" autocomplete="name">
+          <small id="erro-nome" class="erro-campo" aria-live="polite"></small>
+        </div>
+
+        <div class="campo-formulario" id="idCampoEmail">
+          <label for="email">E-mail</label>
+          <input id="email" name="email" type="email" autocomplete="email">
+          <small id="erro-email" class="erro-campo" aria-live="polite"></small>
+        </div>
+
+        <div class="campo-formulario" id="idCampoMensagem">
+          <label for="mensagem">Mensagem</label>
+          <textarea id="mensagem" name="mensagem" rows="5"></textarea>
+          <small id="erro-mensagem" class="erro-campo" aria-live="polite"></small>
+        </div>
+
+        <button id="botaoPrincipal" class="botao botao-principal" type="submit">Enviar mensagem</button>
+      </form>
+
+      <p id="mensagem-formulario" class="mensagem-status" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>Portal VerdeViva — projeto didático mobile-first.</p>
+  </footer>
+</body>
+</html>

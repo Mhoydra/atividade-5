@@ -1,0 +1,288 @@
+:root {
+  --cor-fundo: #07111f;
+  --cor-painel: #101827;
+  --cor-card: #152238;
+  --cor-texto: #f8fafc;
+  --cor-suave: #cbd5e1;
+  --cor-destaque: #34d399;
+  --cor-destaque-2: #38bdf8;
+  --cor-erro: #fca5a5;
+  --espaco-1: 0.5rem;
+  --espaco-2: 1rem;
+  --espaco-3: 1.5rem;
+  --raio: 1rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  line-height: 1.5;
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+}
+
+#idListaMenu{
+  display: none;
+}
+
+#idListaMenu.ativo{
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+.cabecalho {
+  position: sticky;
+  display: flex;
+  justify-content: space-between;
+  top: 0;
+  z-index: 10;
+  background: rgba(7, 17, 31, 0.96);
+  border-bottom: 1px solid rgba(203, 213, 225, 0.12);
+  padding: var(--espaco-2);
+}
+
+.marca {
+  display: inline-block;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--cor-destaque);
+  margin-bottom: var(--espaco-1);
+}
+
+.botao-menu,
+.botao {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.85rem 1rem;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.botao-menu {
+  display: inline-block;
+  background: var(--cor-card);
+  color: var(--cor-texto);
+  border: 1px solid rgba(248, 250, 252, 0.18);
+}
+
+.menu-lista {
+  list-style: none;
+  padding: 0;
+  margin: var(--espaco-2) 0 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+/* Progressive enhancement: sem JavaScript, o menu fica visível.
+   Quando o JS adicionar a classe .js no <html>, o menu mobile passa a abrir/fechar por classe. */
+.js .menu-lista {
+  display: none;
+}
+
+.js .menu-lista.menu-aberto {
+  display: grid;
+}
+
+.menu-lista a {
+  display: block;
+  padding: 0.8rem 1rem;
+  background: var(--cor-painel);
+  border-radius: 0.8rem;
+  text-decoration: none;
+}
+
+.menu-lista a:hover,
+.menu-lista a:focus,
+.botao:hover,
+.botao:focus,
+.botao-menu:hover,
+.botao-menu:focus {
+  outline: 3px solid rgba(52, 211, 153, 0.45);
+  outline-offset: 3px;
+}
+
+.secao {
+  width: min(100%, 68rem);
+  margin: 0 auto;
+  padding: 2.5rem 1rem;
+}
+
+.hero {
+  min-height: 72vh;
+  display: grid;
+  align-content: center;
+  background: linear-gradient(145deg, rgba(52, 211, 153, 0.16), rgba(56, 189, 248, 0.08));
+  border-bottom: 1px solid rgba(248, 250, 252, 0.08);
+}
+
+.selo {
+  color: var(--cor-destaque);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  font-size: clamp(2rem, 12vw, 4.5rem);
+  line-height: 1;
+}
+
+h2 {
+  font-size: clamp(1.5rem, 7vw, 2.4rem);
+}
+
+p {
+  color: var(--cor-suave);
+}
+
+.botao-principal {
+  display: inline-block;
+  width: fit-content;
+  margin-top: 0.5rem;
+  color: #04111f;
+  background: linear-gradient(135deg, var(--cor-destaque), var(--cor-destaque-2));
+  text-decoration: none;
+  transition: transform 180ms ease, filter 180ms ease;
+}
+
+.botao-principal:hover,
+.botao-principal:focus {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+}
+
+.grade-cards {
+  display: grid;
+  gap: 1rem;
+}
+
+.card {
+  padding: 1rem;
+  border-radius: var(--raio);
+  background: var(--cor-card);
+  border: 1px solid rgba(248, 250, 252, 0.12);
+  transition: transform 180ms ease, border-color 180ms ease;
+}
+
+.card:hover,
+.card:focus-within {
+  transform: translateY(-2px);
+  border-color: rgba(52, 211, 153, 0.45);
+}
+
+.card.toque-ativo {
+  transform: scale(0.98);
+  border-color: var(--cor-destaque);
+}
+
+.card a {
+  color: var(--cor-destaque);
+  font-weight: 700;
+}
+
+.formulario {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.campo-formulario {
+  display: grid;
+  gap: 0.4rem;
+}
+
+label {
+  font-weight: 700;
+}
+
+input,
+textarea {
+  width: 100%;
+  border: 1px solid rgba(248, 250, 252, 0.18);
+  border-radius: 0.8rem;
+  padding: 0.85rem 1rem;
+  background: var(--cor-painel);
+  color: var(--cor-texto);
+  font: inherit;
+}
+
+input:focus,
+textarea:focus {
+  outline: 3px solid rgba(56, 189, 248, 0.4);
+  outline-offset: 3px;
+}
+
+.campo-invalido {
+  border-color: var(--cor-erro);
+}
+
+.erro-campo {
+  min-height: 1.2em;
+  color: var(--cor-erro);
+  font-weight: 700;
+}
+
+.mensagem-status {
+  min-height: 1.5em;
+  font-weight: 700;
+  color: var(--cor-destaque);
+}
+
+.rodape {
+  padding: 2rem 1rem;
+  text-align: center;
+  border-top: 1px solid rgba(248, 250, 252, 0.10);
+}
+
+@media (min-width: 768px) {
+  .cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .marca {
+    margin-bottom: 0;
+  }
+
+  .js .menu-lista,
+  .menu-lista {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    margin: 0;
+  }
+
+  .menu-lista a {
+    background: transparent;
+  }
+
+  .grade-cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
